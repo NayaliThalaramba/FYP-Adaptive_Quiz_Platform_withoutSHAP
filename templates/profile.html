@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Profile | Adaptive Learning</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Averia+Sans+Libre&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Averia Sans Libre", sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            background: #F5F7F6;
+            color: #222;
+            overflow-x: hidden;
+            position: relative;
+            padding: 40px 20px 120px;
+            box-sizing: border-box;
+        }
+
+        .page-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .profile-header-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 60px;
+        }
+
+        .profile-video {
+            width: 180px;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 50% / 35%;
+            flex-shrink: 0;
+            background: #f3fbfb;
+            border: 2px solid #cfeaea;
+        }
+
+        .profile-info {
+            flex: 1;
+            text-align: center;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #E9650E;
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        h3 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            line-height: 1.15;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        .email-text {
+            color: #249EA0;
+            font-size: 16px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .stat {
+            background: #f3fbfb;
+            border: 1px solid #cfeaea;
+            border-radius: 18px;
+            padding: 20px 30px;
+            min-width: 180px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .stat-label {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #249EA0;
+            line-height: 1.1;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            background: #f3fbfb;
+            margin: 10px 0;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid #cfeaea;
+            color: #222;
+            text-align: left;
+            box-sizing: border-box;
+            word-break: break-word;
+        }
+
+        a {
+            text-decoration: none;
+            color: #E9650E;
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0 8px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #249EA0;
+        }
+
+        .nav-links {
+            line-height: 2;
+        }
+
+        #profileChart {
+            height: 400px;
+            width: 100%;
+        }
+
+        .bottom-wave {
+            position: fixed;
+            bottom: -40px;
+            left: 0;
+            width: 100%;
+            height: 220px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bottom-wave svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        @media (max-width: 1024px) {
+            body {
+                padding: 32px 18px 110px;
+            }
+
+            .page-container {
+                max-width: 920px;
+            }
+
+            .card {
+                padding: 26px;
+                margin: 18px 0;
+            }
+
+            .profile-header-card {
+                padding: 40px 34px;
+                gap: 16px;
+            }
+
+            .profile-video {
+                width: 160px;
+                height: 205px;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            h3 {
+                font-size: 1.45em;
+            }
+
+            .stats {
+                gap: 24px;
+            }
+
+            .stat {
+                min-width: 165px;
+                padding: 18px 24px;
+            }
+
+            .stat-value {
+                font-size: 1.8em;
+            }
+
+            #profileChart {
+                height: 370px;
+            }
+
+            .bottom-wave {
+                height: 200px;
+                bottom: -28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 24px 14px 95px;
+            }
+
+            .card {
+                padding: 22px;
+                margin: 16px 0;
+            }
+
+            .profile-header-card {
+                padding: 30px 22px;
+                gap: 14px;
+            }
+
+            .profile-video {
+                width: 145px;
+                height: 190px;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            h3 {
+                font-size: 1.35em;
+            }
+
+            p {
+                font-size: 14px;
+            }
+
+            .email-text {
+                font-size: 15px;
+            }
+
+            .stats {
+                gap: 16px;
+                margin-top: 20px;
+            }
+
+            .stat {
+                min-width: 150px;
+                padding: 16px 18px;
+            }
+
+            .stat-label {
+                font-size: 14px;
+            }
+
+            .stat-value {
+                font-size: 1.55em;
+            }
+
+            li {
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+
+            a {
+                font-size: 14px;
+                margin: 0 6px;
+            }
+
+            #profileChart {
+                height: 320px;
+            }
+
+            .bottom-wave {
+                height: 180px;
+                bottom: -24px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 18px 10px 82px;
+            }
+
+            .card {
+                padding: 18px 14px;
+                margin: 14px 0;
+            }
+
+            .profile-header-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 24px 14px;
+                gap: 12px;
+            }
+
+            .profile-info {
+                width: 100%;
+            }
+
+            .profile-video {
+                width: 120px;
+                height: 155px;
+            }
+
+            h2 {
+                font-size: 1.55em;
+                margin-bottom: 8px;
+            }
+
+            h3 {
+                font-size: 1.2em;
+                margin-bottom: 12px;
+            }
+
+            p {
+                font-size: 13.5px;
+            }
+
+            .email-text {
+                font-size: 14px;
+            }
+
+            .stats {
+                justify-content: center;
+                gap: 12px;
+                margin-top: 16px;
+            }
+
+            .stat {
+                width: 100%;
+                max-width: 240px;
+                min-width: 0;
+                padding: 14px 16px;
+            }
+
+            .stat-label {
+                font-size: 13px;
+            }
+
+            .stat-value {
+                font-size: 1.4em;
+            }
+
+            li {
+                font-size: 13.5px;
+                padding: 11px 12px;
+            }
+
+            a {
+                font-size: 13px;
+                margin: 0 4px;
+            }
+
+            .nav-links {
+                line-height: 1.9;
+            }
+
+            #profileChart {
+                height: 280px;
+            }
+
+            .bottom-wave {
+                height: 150px;
+                bottom: -16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-container">
+        <div class="card profile-header-card">
+            <video class="profile-video" autoplay muted loop playsinline>
+                <source src="/static/videos/profile.mp4" type="video/mp4">
+            </video>
+
+            <div class="profile-info">
+                <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+                <p class="email-text">{{ user.email }}</p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-label">Total Attempts</div>
+                        <div class="stat-value">{{ total_attempts }}</div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">Average Score</div>
+                        <div class="stat-value">{{ avg_score }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Performance Analytics</h3>
+            <p style="opacity:0.85;">
+                This chart tracks your quiz performance and engagement growth across attempts.
+                It helps visualize how adaptive rewards influence learning motivation and performance over time.
+                This shows the entire user history.
+            </p>
+            <div id="profileChart"></div>
+        </div>
+
+        <div class="card">
+            <h3>Recent Attempts</h3>
+            <ul>
+                {% for a in attempts %}
+                <li>
+                    Score: {{ a.score }} |
+                    Reward: {{ a.reward_type }} |
+                    Engagement: {{ a.engagement_boost }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card nav-links">
+            <a href="{{ url_for('dashboard') }}">Back to Quiz</a> |
+            <a href="{{ url_for('leaderboard') }}">Leaderboard</a> |
+            {% if current_user.role == "admin" %}
+            <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a> |
+            {% endif %}
+            <a href="{{ url_for('progress') }}">My Progress</a> |
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <div class="bottom-wave">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path fill="#E9650E"
+                d="M0,192C120,150,240,130,360,154.7C480,181,600,256,720,261.3C840,267,960,203,1080,176C1200,149,1320,160,1440,192L1440,320L0,320Z">
+            </path>
+        </svg>
+    </div>
+
+    <script>
+        const scores = JSON.parse('{{ scores|tojson|safe }}');
+        const engagement = JSON.parse('{{ engagement|tojson|safe }}');
+
+        if (scores.length > 0) {
+            const traces = [
+                {
+                    x: scores.map((_, i) => `Quiz ${i + 1}`),
+                    y: scores,
+                    type: 'scatter',
+                    mode: 'lines+markers',
+                    name: 'Score',
+                    line: { color: '#E9650E' },
+                    marker: { color: '#E9650E' }
+                },
+                {
+                    x: engagement.map((_, i) => `Quiz ${i + 1}`),
+                    y: engagement,
+                    type: 'scatter',
+                    mode: 'lines+markers',
+                    name: 'Engagement Boost',
+                    line: { color: '#249EA0' },
+                    marker: { color: '#249EA0' }
+                }
+            ];
+
+            Plotly.newPlot('profileChart', traces, {
+                title: {
+                    text: "Performance Over Time",
+                    font: { color: '#E9650E', family: 'Averia Sans Libre, sans-serif' }
+                },
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: { color: '#222', family: 'Averia Sans Libre, sans-serif' },
+                xaxis: {
+                    title: 'Attempts',
+                    color: '#005F60',
+                    gridcolor: '#d7eeee',
+                    zerolinecolor: '#d7eeee'
+                },
+                yaxis: {
+                    title: 'Value',
+                    color: '#005F60',
+                    gridcolor: '#d7eeee',
+                    zerolinecolor: '#d7eeee'
+                },
+                legend: {
+                    font: { color: '#222' }
+                }
+            });
+        }
+    </script>
+
+</body>
+
+</html>
